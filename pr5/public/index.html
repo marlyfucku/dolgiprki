@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Канбан-доска</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Канбан-доска</h1>
+    <div class="toolbar">
+      <input type="search" id="search" data-testid="search" placeholder="Поиск..." aria-label="Поиск" />
+      <select id="filter-priority" data-testid="filter-priority" aria-label="Фильтр по приоритету">
+        <option value="">Все приоритеты</option>
+        <option value="high">Высокий</option>
+        <option value="medium">Средний</option>
+        <option value="low">Низкий</option>
+      </select>
+      <button id="add-btn" data-testid="add-card-btn" type="button">+ Новая задача</button>
+      <button id="clear-all" data-testid="clear-all" type="button">Очистить всё</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="column" data-status="todo" data-testid="column-todo">
+      <div class="column-header">
+        <span>К выполнению</span>
+        <span class="count-badge" data-testid="count-todo">0</span>
+      </div>
+      <div class="cards" data-testid="cards-todo"></div>
+    </section>
+
+    <section class="column" data-status="in-progress" data-testid="column-in-progress">
+      <div class="column-header">
+        <span>В работе</span>
+        <span class="count-badge" data-testid="count-in-progress">0</span>
+      </div>
+      <div class="cards" data-testid="cards-in-progress"></div>
+    </section>
+
+    <section class="column" data-status="done" data-testid="column-done">
+      <div class="column-header">
+        <span>Готово</span>
+        <span class="count-badge" data-testid="count-done">0</span>
+      </div>
+      <div class="cards" data-testid="cards-done"></div>
+    </section>
+  </main>
+
+  <dialog id="card-dialog" data-testid="card-dialog">
+    <form method="dialog" id="card-form">
+      <h2 id="dialog-title" style="margin:0 0 .5rem">Новая задача</h2>
+      <label>Заголовок
+        <input id="card-title" data-testid="card-title-input" required maxlength="100" />
+      </label>
+      <label>Описание
+        <textarea id="card-description" data-testid="card-description-input" maxlength="500"></textarea>
+      </label>
+      <label>Приоритет
+        <select id="card-priority" data-testid="card-priority-input">
+          <option value="low">Низкий</option>
+          <option value="medium" selected>Средний</option>
+          <option value="high">Высокий</option>
+        </select>
+      </label>
+      <p class="error" id="card-error" data-testid="card-error" hidden></p>
+      <div class="buttons">
+        <button type="button" id="cancel-btn" data-testid="cancel-btn">Отмена</button>
+        <button type="submit" id="save-btn" data-testid="save-btn">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

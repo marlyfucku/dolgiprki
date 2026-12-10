@@ -1,0 +1,17 @@
+{
+  "name": "canban-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Канбан-доска с E2E-тестами на Playwright",
+  "scripts": {
+    "start": "http-server public -p 3000 -c-1",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "http-server": "^14.1.1"
+  }
+}
